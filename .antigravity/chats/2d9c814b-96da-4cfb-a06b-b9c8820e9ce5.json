@@ -4,5 +4,18 @@
   "createdAt": "2026-11-01T06:11:39.033Z",
   "filename": "2d9c814b-96da-4cfb-a06b-b9c8820e9ce5.json",
   "geminiStarted": false,
-  "messages": []
+  "messages": [
+    {
+      "id": "8cfba531-4f9a-4cbf-b5c2-a9cb447add75",
+      "role": "user",
+      "content": "I attached an image: images/photo-1793513610-1.jpg.\n\nBuild and deploy a polished, one-page 3D scrolling website for the product, service, or brand in the attached photo or link. Use strong creative judgment without asking unnecessary questions. Make scrolling drive a cinematic story: a central product or scene rotates, transforms, assembles, or reveals a before-and-after result. Choose a concept that demonstrates the offering’s value. Use pinned scenes, smooth camera movement, dramatic lighting, layered depth, bold typography, and fluid transitions. Create a distinctive visual identity suited to the brand, with custom imagery and purposeful motion. Include a compelling hero, benefits, relevant features or services, supplied social proof, and clear calls to action. Make navigation, buttons, and interactions functional. Never invent prices, reviews, statistics, or claims. Optimize for desktop and mobile, with fast loading, accessible text, reduced-motion support, and graceful visual fallbacks. Deliver a complete, premium website.",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-11-01T06:13:33.479Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
 }
