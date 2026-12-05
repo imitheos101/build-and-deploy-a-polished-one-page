@@ -560,7 +560,14 @@ export class AlboeSceneController {
 
     // Brass standing lamp next to sofa
     this.floorLamp = new THREE.Group();
-    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 1.62, 12), this.wallBrassMat);
+    this.lampBrassMat = new THREE.MeshStandardMaterial({
+      color: '#C7A26B',
+      roughness: 0.32,
+      metalness: 0.8,
+      transparent: true,
+      opacity: 0,
+    });
+    const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 1.62, 12), this.lampBrassMat);
     lampStem.position.set(-0.18, 0.81, -2.02);
     lampStem.castShadow = true;
     this.floorLamp.add(lampStem);
@@ -898,7 +905,9 @@ export class AlboeSceneController {
         const dy = e.clientY - this.lastPointer.y;
         this.lastPointer = { x: e.clientX, y: e.clientY };
         this.targetOrbitYaw = Math.max(-0.95, Math.min(0.95, this.targetOrbitYaw - dx * 0.0055));
-        this.targetOrbitPitch = Math.max(-0.28, Math.min(0.38, this.targetOrbitPitch + dy * 0.004));
+        if (e.pointerType !== 'touch') {
+          this.targetOrbitPitch = Math.max(-0.28, Math.min(0.38, this.targetOrbitPitch + dy * 0.004));
+        }
       }
     };
     this._onPointerUp = () => {
@@ -1057,6 +1066,7 @@ export class AlboeSceneController {
     this.sofaBase.position.y = (1 - baseReveal) * 0.45;
     this.coffeeTable.position.y = (1 - baseReveal) * 0.4;
     this.tableBookMat.opacity = baseReveal;
+    this.lampBrassMat.opacity = baseReveal;
     this.lampShadeMat.opacity = baseReveal;
 
     this.upholsteryMat.opacity = clamp01(sofaCushionsReveal);
@@ -1073,17 +1083,17 @@ export class AlboeSceneController {
       c.position.y = c.userData.targetY + (1 - t) * 0.72;
     }
 
-    // 6. Curtains (0.53 -> 0.67)
+    // 6. Curtains (0.53 -> 0.67) — rotated Y=90deg so local X controls panel width along world Z
     const curtainReveal = easeOutCubic(smoothstep(0.53, 0.65, layerClock));
     this.windowGroup.visible = curtainReveal > 0.01;
     this.curtainRodMat.opacity = curtainReveal;
     this.curtainMat.opacity = curtainReveal * 0.94;
-    const drawZ = 1.62 - curtainReveal * 0.34;
+    const drawZ = 1.52 - curtainReveal * 0.28;
     const breeze = this.reducedMotion ? 0 : Math.sin(time * 1.15) * 0.018;
     this.curtainRear.position.z = -drawZ + breeze;
     this.curtainFront.position.z = drawZ - breeze;
-    this.curtainRear.scale.z = 0.55 + 0.45 * curtainReveal;
-    this.curtainFront.scale.z = 0.55 + 0.45 * curtainReveal;
+    this.curtainRear.scale.x = 0.45 + 0.55 * curtainReveal;
+    this.curtainFront.scale.x = 0.45 + 0.55 * curtainReveal;
 
     // 7. Blinds (0.59 -> 0.73)
     const blindsReveal = smoothstep(0.59, 0.72, layerClock);
