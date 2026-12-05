@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALBOE — A Little Bit Of Everything | Curtains, Sofas, Upholstery & Home Furnishings, Mulund (W)</title>
+    <meta
+      name="description"
+      content="ALBOE (A Little Bit Of Everything) at Shop No.1 & 7, BPS Plaza, Devidayal Road, Mulund (W), Mumbai 400080. Curtains, Blinds, Upholstery, Bed & Bath, Cushions, Mattress, Sofa, Flooring & Wallpapers."
+    />
+    <meta property="og:title" content="ALBOE — A Little Bit Of Everything" />
+    <meta
+      property="og:description"
+      content="Explore an interactive 3D room story featuring Curtains, Blinds, Upholstery, Bed & Bath, Cushions, Mattress, Sofa, Flooring, and Wallpapers."
+    />
+    <meta property="og:image" content="images/alboe-living-sanctuary.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#collections">Skip to collections</a>
+
+    <!-- Top Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#story" class="brand-lockup" aria-label="ALBOE Home">
+          <span class="brand-wordmark">ALBOE</span>
+          <span class="brand-sub">
+            <u>A</u> <u>L</u>ittle <u>B</u>it <u>O</u>f <u>E</u>verything
+          </span>
+        </a>
+
+        <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+          <a href="#story" class="nav-link">3D Room Story</a>
+          <a href="#collections" class="nav-link">9 Offerings</a>
+          <a href="#lookbook" class="nav-link">Lookbook</a>
+          <a href="#visit" class="nav-link">Mulund Showroom</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="shortlist-pill"
+            id="header-shortlist-btn"
+            aria-label="Jump to showroom shortlist"
+          >
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>Shortlist</span>
+            <span class="pill-count" id="header-shortlist-count">0</span>
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-expanded="false"
+            aria-controls="main-nav"
+            aria-label="Toggle navigation menu"
+          >
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Pinned 3D Scroll Story -->
+      <section class="story-track" id="story" aria-label="Interactive 3D Room Assembly">
+        <div class="story-sticky">
+          <!-- Subtle ALBOE Architectural Sketch Pattern Backdrop -->
+          <div class="sketch-motif-overlay" aria-hidden="true"></div>
+
+          <!-- WebGL 3D Stage -->
+          <canvas id="alboe-canvas" aria-label="3D Architectural Room Diorama"></canvas>
+
+          <!-- Graceful Non-WebGL Fallback (hidden automatically when WebGL runs) -->
+          <div class="webgl-fallback" id="webgl-fallback" hidden>
+            <img
+              src="images/alboe-living-sanctuary.jpg"
+              alt="ALBOE curated living room with sofa, cushions, curtains, flooring, and wallpaper"
+            />
+          </div>
+
+          <!-- Vertical Chapter Rail -->
+          <aside class="chapter-rail" aria-label="Story chapters">
+            <div class="rail-track">
+              <div class="rail-fill" id="rail-fill"></div>
+            </div>
+            <div class="rail-dots" id="rail-dots"></div>
+          </aside>
+
+          <!-- Floating Studio Controls (Live 3D Palette, Lighting & Before/After) -->
+          <div class="studio-hud" id="studio-hud" aria-label="3D Room Material and Lighting Controls">
+            <div class="hud-group">
+              <span class="hud-label">Upholstery &amp; Cushions</span>
+              <div class="swatch-row" id="upholstery-swatches"></div>
+            </div>
+
+            <div class="hud-group">
+              <span class="hud-label">Flooring</span>
+              <div class="swatch-row" id="floor-swatches"></div>
+            </div>
+
+            <div class="hud-group">
+              <span class="hud-label">Atmosphere</span>
+              <div class="mood-row" id="mood-buttons"></div>
+            </div>
+
+            <div class="hud-group hud-slider-group" id="blinds-control-group">
+              <label class="hud-label" for="blinds-slider">Blinds Tilt</label>
+              <input
+                type="range"
+                id="blinds-slider"
+                min="0"
+                max="100"
+                value="55"
+                aria-label="Adjust blinds tilt angle"
+              />
+            </div>
+
+            <div class="hud-group hud-reveal-group" id="before-after-group">
+              <div class="hud-label-row">
+                <label class="hud-label" for="before-after-slider">Before &amp; After</label>
+                <span class="hud-value" id="before-after-pct">100%</span>
+              </div>
+              <input
+                type="range"
+                id="before-after-slider"
+                min="0"
+                max="100"
+                value="100"
+                aria-label="Scrub between bare room shell and dressed ALBOE room"
+              />
+              <button type="button" class="hud-reset-btn" id="reset-orbit-btn">
+                Reset 360° Angle
+              </button>
+            </div>
+          </div>
+
+          <!-- Editorial Story Overlay Card -->
+          <div class="story-card" id="story-card">
+            <div class="story-card-top">
+              <span class="story-index" id="story-index">00</span>
+              <span class="story-eyebrow" id="story-eyebrow">Mulund (W), Mumbai · Shop No.1 &amp; 7</span>
+            </div>
+
+            <h1 class="story-title" id="story-title">
+              A Little Bit Of Everything, Harmonized.
+            </h1>
+            <p class="story-body" id="story-body">
+              Step inside an architectural story where bare rooms come alive. Scroll to watch nine essential home furnishing layers assemble into one cohesive living and bedroom sanctuary.
+            </p>
+
+            <div class="story-layers" id="story-layers"></div>
+
+            <div class="story-actions">
+              <div class="story-cta-group">
+                <button type="button" class="btn btn-primary" id="story-next-btn">
+                  Next Layer <span aria-hidden="true">→</span>
+                </button>
+                <a href="#visit" class="btn btn-ghost">Visit Mulund Showroom</a>
+              </div>
+              <div class="story-step-nav">
+                <button
+                  type="button"
+                  class="step-btn"
+                  id="story-prev-btn"
+                  aria-label="Previous chapter"
+                >
+                  ←
+                </button>
+                <span class="scroll-hint" id="scroll-hint">Scroll or drag 3D room</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Nine Offerings -->
+      <section class="section offerings-section" id="collections">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">The Complete Nine</span>
+            <h2 class="section-title">Everything a room needs, coordinated in person.</h2>
+            <p class="section-subtitle">
+              From window treatments and upholstery to mattresses, flooring, and wallpapers—explore each category below, jump straight to its 3D chapter, or shortlist items for your visit to Shop No.1 &amp; 7.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter offerings by zone">
+            <button type="button" class="filter-chip is-active" data-filter="all">All 9 Categories</button>
+            <button type="button" class="filter-chip" data-filter="living">Living &amp; Seating</button>
+            <button type="button" class="filter-chip" data-filter="surfaces">Windows, Walls &amp; Floors</button>
+            <button type="button" class="filter-chip" data-filter="sleep">Sleep &amp; Bath</button>
+          </div>
+
+          <div class="offerings-grid" id="offerings-grid"></div>
+        </div>
+      </section>
+
+      <!-- Custom Editorial Lookbook & Value Proposition -->
+      <section class="section lookbook-section" id="lookbook">
+        <div class="container">
+          <div class="section-header lookbook-header">
+            <div>
+              <span class="section-kicker">Editorial Lookbook</span>
+              <h2 class="section-title">See how textures, light, and surfaces meet.</h2>
+            </div>
+            <p class="section-subtitle">
+              Switch between living, bedroom, and material flatlay studies to inspect how ALBOE’s nine furnishings layer together without guesswork.
+            </p>
+          </div>
+
+          <div class="lookbook-tabs" role="tablist" aria-label="Lookbook scenes">
+            <button type="button" class="lookbook-tab is-active" data-look="living">
+              Living Sanctuary
+            </button>
+            <button type="button" class="lookbook-tab" data-look="bedroom">
+              Sleep &amp; Bath Suite
+            </button>
+            <button type="button" class="lookbook-tab" data-look="atelier">
+              Material Flatlay
+            </button>
+          </div>
+
+          <div class="lookbook-stage">
+            <figure class="lookbook-frame">
+              <img
+                id="lookbook-img"
+                src="images/alboe-living-sanctuary.jpg"
+                alt="Curated living room featuring modular sofa, accent cushions, sheer curtains, grasscloth wallpaper, and herringbone wood flooring"
+                loading="lazy"
+              />
+              <figcaption class="lookbook-caption" id="lookbook-caption">
+                <strong id="lookbook-cap-title">Living Sanctuary Study</strong>
+                <span id="lookbook-cap-tags">Sofa · Upholstery · Cushions · Curtains · Wallpaper · Flooring</span>
+              </figcaption>
+            </figure>
+
+            <div class="benefits-stack">
+              <article class="benefit-card">
+                <span class="benefit-num">01</span>
+                <h3>Match every swatch side by side</h3>
+                <p>
+                  Avoid mismatched undertones across separate vendors. Hold curtain linen next to sofa upholstery, wallpaper texture, and wood flooring planks on the same table.
+                </p>
+              </article>
+              <article class="benefit-card">
+                <span class="benefit-num">02</span>
+                <h3>Test comfort and tactile weave in person</h3>
+                <p>
+                  Experience mattress support layers, cushion loft, blind light-filtering slats, and bath textile softness directly inside our Mulund West showroom.
+                </p>
+              </article>
+              <article class="benefit-card">
+                <span class="benefit-num">03</span>
+                <h3>One address for quick refreshes or full homes</h3>
+                <p>
+                  Whether updating living room cushions and blinds or furnishing a bedroom and living area end-to-end, explore all nine essentials at Shop No.1 &amp; 7, BPS Plaza.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Showroom, Social Community & Functional Visit Planner -->
+      <section class="section visit-section" id="visit">
+        <div class="container">
+          <div class="visit-grid">
+            <!-- Showroom Details & Official Channels -->
+            <div class="visit-info">
+              <span class="section-kicker">Visit &amp; Connect</span>
+              <h2 class="section-title">Experience ALBOE in Mulund West, Mumbai.</h2>
+
+              <div class="address-card">
+                <div class="address-badge">Showroom Address</div>
+                <p class="address-text">
+                  Shop No.1 &amp; 7, BPS Plaza,<br />
+                  Devidayal Road, Mulund (W),<br />
+                  Mumbai 400080
+                </p>
+                <div class="address-actions">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=BPS+Plaza+Devidayal+Road+Mulund+West+Mumbai+400080"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-primary"
+                  >
+                    Open in Google Maps
+                  </a>
+                  <button type="button" class="btn btn-outline" id="copy-address-btn">
+                    Copy Address
+                  </button>
+                </div>
+              </div>
+
+              <div class="social-proof-block">
+                <h3 class="social-heading">Follow ALBOE’s Official Channels</h3>
+                <p class="social-note">
+                  Browse fresh fabric arrivals, window styling ideas, and showroom updates directly on our official pages.
+                </p>
+                <div class="social-cards">
+                  <a
+                    href="https://www.instagram.com/alboe.everything"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-card"
+                  >
+                    <span class="social-icon" aria-hidden="true">IG</span>
+                    <div>
+                      <strong>Instagram</strong>
+                      <span>@alboe.everything</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  <a
+                    href="https://www.facebook.com/alboe.everything"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-card"
+                  >
+                    <span class="social-icon" aria-hidden="true">FB</span>
+                    <div>
+                      <strong>Facebook</strong>
+                      <span>www.facebook.com/alboe.everything</span>
+                    </div>
+                    <span class="social-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Functional Showroom Visit Brief Builder -->
+            <div class="planner-card">
+              <div class="planner-header">
+                <span class="section-kicker">Visit Planner</span>
+                <h3>Build Your Showroom Swatch Brief</h3>
+                <p>
+                  Select the categories you want to explore and pair them with your 3D studio palette. Copy your brief to bring along or share via Instagram or Facebook DM.
+                </p>
+              </div>
+
+              <form id="visit-brief-form" class="planner-form">
+                <div class="form-field">
+                  <span class="field-label">Active 3D Palette Summary</span>
+                  <div class="palette-summary-pill" id="palette-summary-pill">
+                    Oatmeal Bouclé · Warm Honey Oak
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <span class="field-label">Categories Shortlisted (<span id="planner-count">0</span>)</span>
+                  <div class="planner-chips" id="planner-chips"></div>
+                </div>
+
+                <div class="form-row">
+                  <label class="form-field">
+                    <span class="field-label">Space Focus</span>
+                    <select id="space-focus" class="form-control">
+                      <option value="Living &amp; Bedroom">Living &amp; Bedroom</option>
+                      <option value="Living Room">Living Room</option>
+                      <option value="Bedroom &amp; Bath">Bedroom &amp; Bath</option>
+                      <option value="Window Refresh">Window Refresh</option>
+                    </select>
+                  </label>
+                  <label class="form-field">
+                    <span class="field-label">Your Name (optional)</span>
+                    <input
+                      type="text"
+                      id="visitor-name"
+                      class="form-control"
+                      placeholder="e.g. Rohan / Ananya"
+                    />
+                  </label>
+                </div>
+
+                <label class="form-field">
+                  <span class="field-label">Room Dimensions or Notes (optional)</span>
+                  <textarea
+                    id="visitor-notes"
+                    class="form-control"
+                    rows="2"
+                    placeholder="e.g. Looking for sheer + blackout curtains and matching sofa upholstery..."
+                  ></textarea>
+                </label>
+
+                <div class="brief-preview" id="brief-preview" aria-live="polite"></div>
+
+                <div class="planner-actions">
+                  <button type="button" class="btn btn-primary" id="copy-brief-btn">
+                    Copy Showroom Brief
+                  </button>
+                  <button type="button" class="btn btn-outline" id="print-brief-btn">
+                    Print Checklist
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-wordmark">ALBOE</span>
+          <span class="brand-sub"><u>A</u> <u>L</u>ittle <u>B</u>it <u>O</u>f <u>E</u>verything</span>
+          <p>Shop No.1 &amp; 7, BPS Plaza, Devidayal Road, Mulund (W), Mumbai 400080</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#story">3D Story</a>
+          <a href="#collections">9 Offerings</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="https://www.instagram.com/alboe.everything" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/alboe.everything" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
