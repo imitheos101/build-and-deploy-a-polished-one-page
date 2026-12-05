@@ -326,10 +326,10 @@ export class AlboeSceneController {
       this.floorPlanks.push(mesh);
     }
 
-    // Woven area rug beneath Living Sanctuary
+    // Woven area rug beneath Living Sanctuary (BoxGeometry gives crisp normalized 0..1 UVs for border)
     const rugTex = createRugTexture();
     this.livingRug = new THREE.Mesh(
-      createRoundedBox(3.55, 0.028, 2.85, 0.06, 0.01),
+      new THREE.BoxGeometry(3.55, 0.024, 2.85),
       new THREE.MeshStandardMaterial({
         map: rugTex,
         bumpMap: this.bumpTexture,
@@ -339,7 +339,7 @@ export class AlboeSceneController {
         opacity: 0,
       })
     );
-    this.livingRug.position.set(-1.62, 0.045, 0.05);
+    this.livingRug.position.set(-1.62, 0.044, 0.05);
     this.livingRug.receiveShadow = true;
     this.floorGroup.add(this.livingRug);
 

@@ -176,7 +176,7 @@ export function createMattressQuiltTexture() {
   const tex = new THREE.CanvasTexture(canvas);
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(3, 4);
+  tex.repeat.set(1.8, 1.8);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
